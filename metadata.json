@@ -1,0 +1,6 @@
+{
+  "name": "3lach La? - علاش لا؟",
+  "description": "خدمة حصرية في المغرب للتسوق الشخصي والسخرة من الدار البيضاء مع معاينة حية وشحن لكل المدن بـ 149 درهم فقط.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
