@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3lach La? - علاش لا؟ | التسوق الشخصي والسخرة من الدار البيضاء</title>
+  <meta name="description" content="خدمة حصرية في المغرب للتسوق الشخصي والسخرة من أسواق الدار البيضاء مع معاينة حية بالفيديو وشحن سريع لكل المدن بـ 149 درهم فقط." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-body: #f8faf9;
+      --bg-surface: #ffffff;
+      --bg-alt: #eef4f1;
+      --bg-header: rgba(248, 250, 249, 0.92);
+      --brand-gold: #c98a18;
+      --brand-gold-bright: #f5b942;
+      --brand-gold-soft: rgba(201, 138, 24, 0.12);
+      --brand-emerald: #059669;
+      --wa-green: #16a34a;
+      --text-main: #0c1f17;
+      --text-muted: #4b6358;
+      --border-color: rgba(12, 31, 23, 0.12);
+      --shadow-md: 0 14px 36px rgba(12, 31, 23, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #05110c;
+      --bg-surface: #0b1e16;
+      --bg-alt: #102a1f;
+      --bg-header: rgba(5, 17, 12, 0.9);
+      --brand-gold: #f5b942;
+      --brand-gold-bright: #fde047;
+      --brand-gold-soft: rgba(245, 185, 66, 0.14);
+      --brand-emerald: #10b981;
+      --wa-green: #22c55e;
+      --text-main: #eef6f2;
+      --text-muted: #a6beb4;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-body);
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 185, 66, 0.15), transparent 65%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[lang="fr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 1.15rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand span {
+      color: var(--brand-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--brand-gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--brand-gold);
+      color: #07140e;
+      border: none;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      background: var(--wa-green);
+      color: #ffffff;
+      border: none;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Layout & Cards */
+    main {
+      padding: 32px 0 60px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero-title strong {
+      color: var(--brand-gold);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+    }
+
+    .price-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 22px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 36px;
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--brand-gold);
+    }
+
+    .kpi-lbl {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .step-num {
+      color: var(--brand-gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Order Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--brand-gold);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-a {
+      display: none;
+      padding-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 480px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--brand-gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .order-preview {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      margin: 14px 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--brand-gold);
+      color: #07140e;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 28px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-4,
+      .grid-2,
+      .price-strip,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" data-page="home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="#0b1e16" stroke="#f5b942" stroke-width="1.5"/>
+          <path d="M11 14H25L23.5 26H12.5L11 14Z" stroke="#f5b942" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M14.5 14V11.5C14.5 9.6 16.1 8 18 8C19.9 8 21.5 9.6 21.5 11.5V14" stroke="#f5b942" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>3lach La? · علاش لا؟</span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-btn active" data-page="home" data-i18n="nav_home">الرئيسية</button>
+        <button type="button" class="nav-btn" data-page="markets" data-i18n="nav_markets">الأسواق</button>
+        <button type="button" class="nav-btn" data-page="orders" data-i18n="nav_orders">طلباتي</button>
+        <button type="button" class="nav-btn" data-page="policies" data-i18n="nav_policies">الشروط والخصوصية</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn-ghost" title="تغيير المظهر">☀️</button>
+        <button type="button" id="langToggle" class="btn-ghost">FR</button>
+        <button type="button" class="btn-primary" data-page="order" data-i18n="cta_order">أرسل طلبك</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PAGE: HOME (includes Hero + Upper-Fold Order Form) -->
+    <section id="page-home" class="page-view active">
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title" data-i18n="hero_title">
+            تسوق من أسواق الدار البيضاء <strong>بلا ما تسافر</strong> وشوف السلعة لايف قبل الشراء
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            خدمة 3lach La? علاش لا؟ كتمشي لبلاصتك لدرب عمر، القريعة، درب غلف أو أي سوق في الدار البيضاء، كتصور لك السلعة بالفيديو المباشر وتأكد الثمن الأصلي وتوصلها ليك حتى لباب دارك بـ 149 درهم فقط.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <a id="heroWaDirect" href="https://wa.me/212708757156" target="_blank" rel="noopener noreferrer" class="btn-wa">
+              <span data-i18n="cta_wa">احجز عبر واتساب</span>
+              <span class="ltr mono">+212 708 757 156</span>
+            </a>
+            <button type="button" class="btn-ghost" data-page="markets" data-i18n="cta_markets">استعراض الأسواق</button>
+          </div>
+        </div>
+
+        <!-- Order Form Card -->
+        <div class="card" id="expressOrderCard">
+          <h2 style="font-size:1.25rem; font-weight:900; color:var(--brand-gold); margin-bottom:4px;" data-i18n="form_title">
+            نموذج استقبال الطلبات السريع
+          </h2>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;" data-i18n="form_sub">
+            عمر المعلومات باش نجهزو ليك الطلب مباشرة عبر واتساب.
+          </p>
+
+          <form id="orderForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName" data-i18n="f_name">الاسم الكامل</label>
+                <input id="fName" type="text" placeholder="مثال: سفيان المنصوري" required />
+              </div>
+              <div class="field">
+                <label for="fPhone" data-i18n="f_phone">رقم الهاتف / واتساب</label>
+                <input id="fPhone" type="tel" class="ltr mono" placeholder="06XXXXXXXX" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fCity" data-i18n="f_city">المدينة</label>
+                <input id="fCity" type="text" placeholder="مثال: مراكش / طنجة / أكادير" required />
+              </div>
+              <div class="field">
+                <label for="fMarket" data-i18n="f_market">السوق أو التخصص</label>
+                <select id="fMarket">
+                  <option value="درب عمر (الجملة والتجارة)">درب عمر (الجملة والتجارة)</option>
+                  <option value="درب غلف (الإلكترونيك والهواتف)">درب غلف (الإلكترونيك والهواتف)</option>
+                  <option value="القريعة (الملابس والأثاث)">القريعة (الملابس والأثاث)</option>
+                  <option value="قطع الغيار والمعدات المهنية">قطع الغيار والمعدات المهنية</option>
+                  <option value="سخرة خاصة أو محل معين">سخرة خاصة أو محل معين</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fBudget" data-i18n="f_budget">الميزانية التقريبية للسلعة (اختياري)</label>
+              <input id="fBudget" type="text" placeholder="مثال: 800 درهم" />
+            </div>
+
+            <div class="field">
+              <label for="fDetails" data-i18n="f_details">تفاصيل الطلب (المنتج، اللون، المقاس أو الكمية)</label>
+              <textarea id="fDetails" rows="3" placeholder="اشرح لنا شنو باغي نشريو ليك أو نسولو عليه..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;" data-i18n="f_submit">
+              تجهيز وإرسال الطلب (149 درهم رسوم الخدمة)
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="price-strip">
+        <div>
+          <div class="kpi-val mono">149 DH</div>
+          <div class="kpi-lbl" data-i18n="kpi_1">تعريفة الخدمة والشحن الموحدة</div>
+        </div>
+        <div>
+          <div class="kpi-val">Live</div>
+          <div class="kpi-lbl" data-i18n="kpi_2">معاينة حية بالفيديو قبل الشراء</div>
+        </div>
+        <div>
+          <div class="kpi-val mono">24-48h</div>
+          <div class="kpi-lbl" data-i18n="kpi_3">شحن سريع لجميع مدن المغرب</div>
+        </div>
+        <div>
+          <div class="kpi-val mono">100%</div>
+          <div class="kpi-lbl" data-i18n="kpi_4">ثمن السوق الحقيقي بالفاتورة</div>
+        </div>
+      </div>
+
+      <!-- How it Works -->
+      <div class="section-head">
+        <h2 data-i18n="steps_title">كيفاش كتشتغل خدمة علاش لا؟ في 4 خطوات</h2>
+        <p data-i18n="steps_sub">شفافية كاملة وثقة مضمونة من لحظة الطلب حتى يوصلك الكولي لباب دارك.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-num mono">01</div>
+          <h3 data-i18n="s1_t">إرسال تفاصيل الطلب</h3>
+          <p data-i18n="s1_d">كتكتب لينا السلعة لي بغيتي والمواصفات عبر الاستمارة أو واتساب.</p>
+        </div>
+        <div class="card">
+          <div class="step-num mono">02</div>
+          <h3 data-i18n="s2_t">جولة الفريق في السوق</h3>
+          <p data-i18n="s2_d">مندوبنا كيمشي مباشرة لمحلات الجملة الموثوقة في الدار البيضاء.</p>
+        </div>
+        <div class="card">
+          <div class="step-num mono">03</div>
+          <h3 data-i18n="s3_t">المعاينة الحية وتأكيد السعر</h3>
+          <p data-i18n="s3_d">كتشوف الجودة والألوان فمكالمة فيديو أو فيديوهات واضحة مع الثمن الحقيقي.</p>
+        </div>
+        <div class="card">
+          <div class="step-num mono">04</div>
+          <h3 data-i18n="s4_t">التغليف والشحن لمدينتك</h3>
+          <p data-i18n="s4_d">من بعد موافقتك كيتغلف الطلب وكيتصيفط عبر الأمانة أو شركة التوصيل في 24-48 ساعة.</p>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section-head">
+        <h2 data-i18n="faq_title">الأسئلة الشائعة</h2>
+      </div>
+      <div class="card">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>شنو كتغطي 149 درهم؟</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">كتغطي تنقل الفريق داخل الدار البيضاء، البحث والمفاوضة على أحسن ثمن، المعاينة الحية بالفيديو معك، التغليف، والشحن السريع حتى لمدينتك.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>واش كتشريو غير من الدار البيضاء؟</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">نعم، الفريق ديالنا متواجد ميدانياً في جميع أسواق الدار البيضاء الكبرى (درب عمر، درب غلف، القريعة، الحي المحمدي، المولات) وكنشحنو لجميع المدن المغربية.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>إلا معجبنيش المنتج في المعاينة الحية؟</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">ما كنشريو والو حتى كتعطي الموافقة النهائية ديالك بعد ما تشوف المنتج لايف وتقتنع بالجودة والثمن.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: MARKETS -->
+    <section id="page-markets" class="page-view">
+      <div class="section-head">
+        <h2>الأسواق التي نغطيها في الدار البيضاء</h2>
+        <p>فريق ميداني متخصص في أشهر أسواق الجملة والتقسيط لتوفير عناء السفر والتنقل.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>درب عمر (المركز التجاري الأول)</h3>
+          <p>مواد التجهيز، الأواني المنزلية، الأدوات الكهربائية، التغليف، الألعاب، ولوازم المحلات التجارية بأسعار الجملة الحقيقية.</p>
+        </div>
+        <div class="card">
+          <h3>درب غلف (التكنولوجيا والإلكترونيك)</h3>
+          <p>الهواتف، الحواسيب، الأكسسوارات، أجهزة الصوت، الكاميرات ومعدات التصوير مع تجربة وفحص مباشر أمامك.</p>
+        </div>
+        <div class="card">
+          <h3>سوق القريعة والأزياء</h3>
+          <p>الملابس الجاهزة، الأحذية، الأقمشة، مستلزمات العرائس، والمفروشات بتصوير دقيق للألوان والمقاسات.</p>
+        </div>
+        <div class="card">
+          <h3>قطع الغيار والمعدات المهنية</h3>
+          <p>البحث عن قطع غيار السيارات أو الآلات الصناعية النادرة في لاڤيراي والأحياء المختصة وإرسالها بسرعة لمدينتك.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: ORDER FORM STANDALONE -->
+    <section id="page-order" class="page-view">
+      <div class="section-head">
+        <h2>إرسال طلب جديد · 3lach La?</h2>
+        <p>تقدر تعمر نفس الاستمارة هنا أو ترجع للصفحة الرئيسية.</p>
+      </div>
+      <div id="orderPageMount"></div>
+    </section>
+
+    <!-- PAGE: SAVED ORDERS -->
+    <section id="page-orders" class="page-view">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-size:1.7rem; font-weight:900;">سجل طلباتي المحفوظة</h2>
+          <p style="color:var(--text-muted); font-size:0.92rem;">الطلبات التي أعددتها من هذا الجهاز لتسهيل إعادة إرسالها.</p>
+        </div>
+        <button type="button" id="clearOrdersBtn" class="btn-ghost" style="color:#f87171;">مسح السجل</button>
+      </div>
+      <div id="savedOrdersList" class="grid-2"></div>
+    </section>
+
+    <!-- PAGE: POLICIES -->
+    <section id="page-policies" class="page-view">
+      <div class="section-head">
+        <h2>الشروط وسياسة الخصوصية · 3lach La?</h2>
+        <p>شفافية كاملة في التعامل وحماية معطيات الزبناء.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. سياسة الشفافية في الأثمنة</h3>
+          <p>تقتصر أتعاب خدمة 3lach La? على مبلغ ثابت قدره 149 درهم يشمل الجولة، المعاينة الحية، التغليف والشحن، بينما تدفع ثمن المنتج الأصلي كما يظهر في السوق بدون زيادة خفية.</p>
+        </div>
+        <div class="card">
+          <h3>2. حماية المعطيات الشخصية</h3>
+          <p>تُستخدم معلومات الاسم والهاتف والمدينة فقط للتنسيق معك عبر واتساب وتوجيه الشحنة، ويُحفظ سجل الطلبات محلياً في متصفحك فقط.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 3lach La? علاش لا؟ — التسوق الشخصي والسخرة من الدار البيضاء</div>
+      <a href="https://wa.me/212708757156" target="_blank" rel="noopener noreferrer" class="ltr mono" style="color:var(--brand-gold); font-weight:800; text-decoration:none;">
+        WhatsApp: +212 708 757 156
+      </a>
+    </div>
+  </footer>
+
+  <!-- Confirmation Modal -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="color:var(--brand-gold); font-size:1.2rem; font-weight:900; margin-bottom:6px;">تم تجهيز طلبك بنجاح</h3>
+      <p style="color:var(--text-muted); font-size:0.88rem;">اضغط على الزر الأخضر لإرسال الطلب مباشرة لفريق 3lach La? على واتساب:</p>
+      <div id="modalOrderText" class="order-preview"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" style="flex:1;">إرسال عبر واتساب</a>
+        <button type="button" id="modalCopyBtn" class="btn-ghost">نسخ النص</button>
+        <button type="button" id="modalCloseBtn" class="btn-ghost">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const WA_NUMBER = '212708757156';
+      const STORAGE_KEY = '3lach_la_orders_v1';
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // Page Navigation
+      function openPage(pageId) {
+        if (pageId === 'order') {
+          // Move or focus express form smoothly on its dedicated view
+          const card = document.getElementById('expressOrderCard');
+          const mount = document.getElementById('orderPageMount');
+          if (card && mount && !mount.contains(card)) {
+            mount.appendChild(card);
+          }
+        } else if (pageId === 'home') {
+          const card = document.getElementById('expressOrderCard');
+          const heroGrid = document.querySelector('#page-home .hero-grid');
+          if (card && heroGrid && !heroGrid.contains(card)) {
+            heroGrid.appendChild(card);
+          }
+        }
+
+        document.querySelectorAll('.page-view').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === 'page-' + pageId);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.page === pageId);
+        });
+        if (pageId === 'orders') renderSavedOrders();
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll('[data-page]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openPage(el.dataset.page);
+        });
+      });
+
+      // Theme Toggle
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        this.textContent = next === 'dark' ? '☀️' : '🌙';
+      });
+
+      // Bilingual AR / FR Support
+      const FR = {
+        nav_home: 'Accueil',
+        nav_markets: 'Marchés',
+        nav_orders: 'Mes commandes',
+        nav_policies: 'Conditions',
+        cta_order: 'Commander',
+        hero_title: 'Achetez à Casablanca <strong>sans voyager</strong> avec inspection vidéo en direct',
+        hero_sub: '3lach La? se rend à Derb Omar, Derb Ghallef ou El Korea pour filmer vos articles en direct et les expédier partout au Maroc pour seulement 149 DH.',
+        cta_wa: 'WhatsApp direct',
+        cta_markets: 'Voir les marchés',
+        form_title: 'Formulaire de commande rapide',
+        form_sub: 'Remplissez vos informations pour envoyer la commande sur WhatsApp.',
+        f_name: 'Nom complet',
+        f_phone: 'Téléphone / WhatsApp',
+        f_city: 'Ville de livraison',
+        f_market: 'Marché ou catégorie',
+        f_budget: 'Budget estimé (optionnel)',
+        f_details: 'Détails du produit souhaité',
+        f_submit: 'Préparer la commande (149 DH frais de service)',
+        kpi_1: 'Tarif unique service + livraison',
+        kpi_2: 'Visio en direct avant achat',
+        kpi_3: 'Expédition nationale rapide',
+        kpi_4: 'Prix réel du marché sur facture',
+        steps_title: 'Comment fonctionne 3lach La? en 4 étapes',
+        steps_sub: 'Transparence totale du marché jusqu’à votre porte.',
+        s1_t: '1. Envoyez votre besoin',
+        s1_d: 'Précisez l’article, la couleur et la quantité via le formulaire.',
+        s2_t: '2. Visite au marché',
+        s2_d: 'Notre équipe se déplace chez les grossistes à Casablanca.',
+        s3_t: '3. Contrôle vidéo en direct',
+        s3_d: 'Vous validez la qualité et le prix réel avant l’achat.',
+        s4_t: '4. Emballage & expédition',
+        s4_d: 'Livraison rapide sous 24-48h partout au Maroc.',
+        faq_title: 'Questions fréquentes'
+      };
+
+      const AR = {};
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        AR[el.dataset.i18n] = el.innerHTML;
+      });
+
+      let currentLang = 'ar';
+      document.getElementById('langToggle').addEventListener('click', function () {
+        currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+        const dict = currentLang === 'fr' ? FR : AR;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        this.textContent = currentLang === 'ar' ? 'FR' : 'AR';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+
+      // Order History (localStorage)
+      function getOrders() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      function saveOrder(item) {
+        const list = [item, ...getOrders()].slice(0, 20);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {}
+      }
+
+      function renderSavedOrders() {
+        const container = document.getElementById('savedOrdersList');
+        const list = getOrders();
+        if (!list.length) {
+          container.innerHTML = '<div class="card"><p>لا توجد طلبات محفوظة بعد.</p></div>';
+          return;
+        }
+        container.innerHTML = list.map((ord) => `
+          <div class="card">
+            <h3>${escapeHtml(ord.market)}</h3>
+            <p style="margin-bottom:8px;">${escapeHtml(ord.city)} · <span class="ltr mono">${escapeHtml(ord.phone)}</span></p>
+            <p style="margin-bottom:14px;">${escapeHtml(ord.details)}</p>
+            <a href="${escapeHtml(ord.waUrl)}" target="_blank" rel="noopener noreferrer" class="btn-wa">إعادة الإرسال عبر واتساب</a>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('clearOrdersBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderSavedOrders();
+        showToast('تم مسح السجل');
+      });
+
+      // Order Form Submission
+      const form = document.getElementById('orderForm');
+      const modal = document.getElementById('orderModal');
+      let lastOrderText = '';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const phone = document.getElementById('fPhone').value.trim();
+        const city = document.getElementById('fCity').value.trim();
+        const market = document.getElementById('fMarket').value;
+        const budget = document.getElementById('fBudget').value.trim();
+        const details = document.getElementById('fDetails').value.trim();
+
+        if (!name || !phone || !city || !details) {
+          showToast('يرجى ملء جميع الحقول الأساسية');
+          return;
+        }
+        if (phone.replace(/[^\d+]/g, '').length < 9) {
+          showToast('يرجى إدخال رقم هاتف صحيح');
+          return;
+        }
+
+        lastOrderText =
+          'السلام عليكم فريق *3lach La? علاش لا؟*\n' +
+          'طلب جديد للتسوق والمعاينة الحية من الدار البيضاء:\n\n' +
+          '*الاسم:* ' + name + '\n' +
+          '*الهاتف:* ' + phone + '\n' +
+          '*المدينة:* ' + city + '\n' +
+          '*السوق:* ' + market + '\n' +
+          (budget ? '*الميزانية التقريبية:* ' + budget + '\n' : '') +
+          '*التفاصيل:*\n' + details;
+
+        const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lastOrderText);
+
+        saveOrder({ name, phone, city, market, details, waUrl, date: new Date().toISOString() });
+
+        document.getElementById('modalOrderText').textContent = lastOrderText;
+        document.getElementById('modalWaBtn').href = waUrl;
+        modal.classList.add('open');
+      });
+
+      document.getElementById('modalCopyBtn').addEventListener('click', () => {
+        if (!lastOrderText) return;
+        navigator.clipboard.writeText(lastOrderText).then(() => showToast('تم نسخ تفاصيل الطلب'));
+      });
+
+      document.getElementById('modalCloseBtn').addEventListener('click', () => {
+        modal.classList.remove('open');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
